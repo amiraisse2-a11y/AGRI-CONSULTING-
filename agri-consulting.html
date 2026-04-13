@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRI-CONSULTING SARL – Cabinet Agricole à Gagnoa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a4a1f;
+    --green-mid: #2d7a35;
+    --green-light: #5aaa4a;
+    --green-pale: #e8f5e0;
+    --green-mist: #f2f8ee;
+    --cream: #fafdf7;
+    --gold: #c8a84b;
+    --text-dark: #1a2618;
+    --text-mid: #3d5438;
+    --text-light: #6b8c65;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,253,247,0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(90,170,74,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900; color: var(--green-dark); }
+  .nav-logo span { color: var(--green-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-mid); }
+  .nav-cta { background: var(--green-dark) !important; color: #fff !important; padding: 0.5rem 1.2rem; border-radius: 50px; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px; overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=80');
+    background-size: cover; background-position: center; z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(15,46,18,0.93) 0%, rgba(26,74,31,0.78) 55%, rgba(26,74,31,0.3) 100%);
+    z-index: 1;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px; padding: 0.4rem 1rem; color: rgba(255,255,255,0.8);
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  #hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 1rem; }
+  #hero h1 em { font-style: normal; color: #8fdc6e; }
+  .hero-slogan { font-size: 1.1rem; color: var(--gold); font-style: italic; font-weight: 500; margin-bottom: 1rem; }
+  #hero p.desc { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.75; margin-bottom: 2.2rem; max-width: 500px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; background: var(--green-light); color: #fff; padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .btn-outline { display: inline-block; border: 1.5px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+  .btn-outline:hover { border-color: #fff; color: #fff; }
+  .hero-contacts {
+    margin-top: 2.5rem; padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; flex-wrap: wrap; gap: 1.2rem;
+  }
+  .hero-contact-item { display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+  .hero-contact-item a { color: rgba(255,255,255,0.65); text-decoration: none; }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+  .section-label { display: inline-block; background: var(--green-pale); color: var(--green-mid); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 1rem; border-radius: 50px; margin-bottom: 0.8rem; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: var(--green-dark); }
+  .section-header p { margin-top: 0.8rem; color: var(--text-light); font-size: 1rem; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+  /* À PROPOS */
+  #apropos { background: var(--cream); }
+  .apropos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .apropos-img-wrap { position: relative; }
+  .apropos-img-wrap img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; display: block; }
+  .apropos-img-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--green-dark); color: #fff;
+    padding: 1rem 1.5rem; border-radius: 14px;
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+    box-shadow: 0 8px 30px rgba(26,74,31,0.3);
+  }
+  .apropos-img-badge span { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 400; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+  .apropos-text h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 1rem; }
+  .apropos-text p { color: var(--text-mid); line-height: 1.8; font-size: 0.97rem; margin-bottom: 1.2rem; }
+  .mv-cards { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+  .mv-card { background: var(--green-pale); border-left: 4px solid var(--green-light); border-radius: 0 12px 12px 0; padding: 1rem 1.3rem; }
+  .mv-card h4 { font-weight: 700; color: var(--green-dark); margin-bottom: 0.3rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .mv-card p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.6; }
+  .partners { padding: 1.2rem 1.5rem; background: var(--green-mist); border-radius: 12px; }
+  .partners h4 { font-weight: 700; color: var(--green-dark); margin-bottom: 0.8rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .partner-item { display: flex; align-items: center; gap: 0.6rem; color: var(--text-mid); font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem; }
+  .partner-item::before { content: '🤝'; }
+
+  /* SERVICES */
+  #services { background: var(--green-mist); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+  .service-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid rgba(90,170,74,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,74,31,0.13); }
+  .service-card-img { position: relative; height: 190px; overflow: hidden; }
+  .service-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+  .service-card:hover .service-card-img img { transform: scale(1.06); }
+  .service-card-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,74,31,0.7) 0%, transparent 60%); }
+  .service-card-img-label { position: absolute; bottom: 1rem; left: 1rem; color: #fff; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(90,170,74,0.85); padding: 0.25rem 0.7rem; border-radius: 50px; }
+  .service-card-body { padding: 1.4rem; }
+  .service-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 0.4rem; }
+  .service-card-body .sub { color: var(--text-light); font-size: 0.8rem; margin-bottom: 1rem; }
+  .service-item { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--green-pale); }
+  .service-item:last-child { border-bottom: none; }
+  .service-item .dot { width: 6px; height: 6px; background: var(--green-light); border-radius: 50%; flex-shrink: 0; margin-top: 0.42rem; }
+  .service-item span { color: var(--text-mid); font-size: 0.87rem; line-height: 1.5; }
+
+  /* GALERIE */
+  #galerie { background: var(--cream); padding: 60px 5%; }
+  .galerie-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 12px; max-width: 1100px; margin: 0 auto; border-radius: 16px; overflow: hidden; }
+  .galerie-item { overflow: hidden; }
+  .galerie-item:first-child { grid-row: 1 / 3; }
+  .galerie-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+  .galerie-item:hover img { transform: scale(1.07); }
+
+  /* BOOSTER BANNER */
+  .booster-banner {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    margin: 0 5% 60px;
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .booster-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; }
+  .booster-banner h3 em { font-style: normal; color: var(--gold); }
+  .booster-banner p { color: rgba(255,255,255,0.65); margin-top: 0.4rem; font-size: 0.93rem; }
+  .booster-banner .btn-primary { background: var(--gold); color: var(--green-dark); font-weight: 700; white-space: nowrap; }
+  .booster-banner .btn-primary:hover { background: #e0b94e; }
+
+  /* CONTACT */
+  #contact { background: var(--green-dark); }
+  #contact .section-label { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+  #contact .section-header h2 { color: #fff; }
+  #contact .section-header p { color: rgba(255,255,255,0.5); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: start; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; margin-bottom: 1.4rem; }
+  .contact-detail { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.1rem; }
+  .contact-detail .icon { width: 42px; height: 42px; background: rgba(255,255,255,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-detail strong { display: block; color: #fff; font-size: 0.83rem; margin-bottom: 0.2rem; }
+  .contact-detail span { color: rgba(255,255,255,0.55); font-size: 0.87rem; line-height: 1.6; }
+  .contact-detail a { color: rgba(255,255,255,0.55); text-decoration: none; }
+  .contact-detail a:hover { color: var(--green-light); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .form-group label { color: rgba(255,255,255,0.55); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 0.75rem 1rem; color: #fff;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s; width: 100%; -webkit-appearance: none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.22); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green-light); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group select option { background: #1a4a1f; color: #fff; }
+  .btn-submit { background: var(--green-light); color: #fff; border: none; padding: 0.9rem 2rem; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s; align-self: flex-start; }
+  .btn-submit:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+  footer { background: #0d1f0e; padding: 2.5rem 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(90,170,74,0.1); }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-weight: 900; color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .apropos-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .apropos-img-badge { right: 10px; bottom: -10px; }
+    .form-row { grid-template-columns: 1fr; }
+    .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 160px); }
+    .galerie-item:first-child { grid-row: auto; }
+    .booster-banner { padding: 2rem; text-align: center; justify-content: center; }
+    .hero-contacts { flex-direction: column; gap: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AGRI<span>·</span>CONSULTING</div>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Cabinet Agricole · Gagnoa, Côte d'Ivoire</div>
+    <h1>AGRI-CONSULTING<br><em>SARL</em></h1>
+    <p class="hero-slogan">✦ Toujours plus proche de vous ✦</p>
+    <p class="desc">Cabinet spécialisé dans le conseil, la formation et la gestion de projets agricoles en Côte d'Ivoire. Nous accompagnons les acteurs du monde agricole vers une agriculture performante et durable.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Nos services</a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+    <div class="hero-contacts">
+      <div class="hero-contact-item">📍 Gagnoa, derrière Sococé de Babré</div>
+      <div class="hero-contact-item">📞 <a href="tel:+2250779022884">07 79 02 28 84</a> &nbsp;/&nbsp; <a href="tel:+2250504537381">05 04 53 73 81</a></div>
+      <div class="hero-contact-item">✉️ <a href="mailto:contact.agriconsulting@gmail.com">contact.agriconsulting@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="section-header">
+    <span class="section-label">À propos</span>
+    <h2>Qui sommes-nous ?</h2>
+  </div>
+  <div class="apropos-grid">
+    <div class="apropos-img-wrap">
+      <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80" alt="Agriculture en Côte d'Ivoire">
+      <div class="apropos-img-badge">
+        Cabinet Agricole
+        <span>Gagnoa, Côte d'Ivoire</span>
+      </div>
+    </div>
+    <div class="apropos-text">
+      <h3>AGRI-CONSULTING SARL</h3>
+      <p>Cabinet de conseils et de prestations de services agricoles basé à Gagnoa (Région du Gôh). L'entreprise intervient dans l'accompagnement des producteurs, la gestion de projets agricoles et le développement durable des exploitations.</p>
+      <div class="mv-cards">
+        <div class="mv-card">
+          <h4>🎯 Mission</h4>
+          <p>Améliorer les conditions de vie de l'humanité tout en préservant l'environnement.</p>
+        </div>
+        <div class="mv-card">
+          <h4>🔭 Vision</h4>
+          <p>Accélérer la transition vers une agriculture durable à travers le renforcement des capacités des acteurs agricoles et l'intégration des technologies modernes.</p>
+        </div>
+      </div>
+      <div class="partners">
+        <h4>Nos Partenaires</h4>
+        <div class="partner-item">Conseil Hévéa – Palmier à Huile</div>
+        <div class="partner-item">PALMCI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <span class="section-label">Nos activités</span>
+    <h2>Nos services</h2>
+    <p>Des solutions complètes pour accompagner chaque acteur agricole dans son développement.</p>
+  </div>
+  <div class="services-grid">
+
+    <!-- Conseil -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?w=600&q=80" alt="Études agricoles">
+        <div class="service-card-img-overlay"></div>
+        <span class="service-card-img-label">Études & Conseil</span>
+      </div>
+      <div class="service-card-body">
+        <h3>Conseil et études agricoles</h3>
+        <p class="sub">Études de faisabilité — étude de marché</p>
+        <div class="service-item"><div class="dot"></div><span>Collecte &amp; Analyse de données</span></div>
+        <div class="service-item"><div class="dot"></div><span>Montage de projet agricole</span></div>
+        <div class="service-item"><div class="dot"></div><span>Étude de Faisabilité</span></div>
+        <div class="service-item"><div class="dot"></div><span>Étude de Marché</span></div>
+        <div class="service-item"><div class="dot"></div><span>Analyse de Filière</span></div>
+        <div class="service-item"><div class="dot"></div><span>Consultance</span></div>
+      </div>
+    </div>
+
+    <!-- Formation -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80" alt="Formation agricole">
+        <div class="service-card-img-overlay"></div>
+        <span class="service-card-img-label">Formation</span>
+      </div>
+      <div class="service-card-body">
+        <h3>Formation et encadrement</h3>
+        <p class="sub">Formation des producteurs agricoles</p>
+        <div class="service-item"><div class="dot"></div><span>Formation des producteurs agricoles</span></div>
+        <div class="service-item"><div class="dot"></div><span>Coaching et encadrement technique</span></div>
+        <div class="service-item"><div class="dot"></div><span>Bonnes pratiques agricoles (BPA)</span></div>
+        <div class="service-item"><div class="dot"></div><span>Création de plantations</span></div>
+      </div>
+    </div>
+
+    <!-- Production -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Production palmier">
+        <div class="service-card-img-overlay"></div>
+        <span class="service-card-img-label">Production & Vente</span>
+      </div>
+      <div class="service-card-body">
+        <h3>Production et vente</h3>
+        <p class="sub">Palmier à huile — Hévéa — Matériels</p>
+        <div class="service-item"><div class="dot"></div><span>Vente de pépinières de palmier à huile</span></div>
+        <div class="service-item"><div class="dot"></div><span>Vente de graines germées de palmier</span></div>
+        <div class="service-item"><div class="dot"></div><span>Collecte de régimes de palme</span></div>
+        <div class="service-item"><div class="dot"></div><span>Vente de pépinières d'hévéa</span></div>
+        <div class="service-item"><div class="dot"></div><span>Vente de matériels agricoles</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="section-header">
+    <span class="section-label">Galerie</span>
+    <h2>Nos terrains d'action</h2>
+    <p>De la palmeraie à la salle de formation, nous sommes présents sur le terrain.</p>
+  </div>
+  <div class="galerie-grid">
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80" alt="Plantation agricole">
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?w=600&q=80" alt="Pépinière palmier">
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&q=80" alt="Agriculture durable">
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80" alt="Récolte">
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=80" alt="Champ vert">
+    </div>
+  </div>
+</section>
+
+<!-- BANNIÈRE BOOSTER -->
+<div class="booster-banner">
+  <div>
+    <h3>Boostez votre production agricole<br><em>avec des experts !</em></h3>
+    <p>Contactez-nous dès aujourd'hui pour un accompagnement personnalisé.</p>
+  </div>
+  <a href="#contact" class="btn-primary">Prendre contact →</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">Contact</span>
+    <h2>Travaillons ensemble</h2>
+    <p>Vous avez un projet agricole ? Contactez-nous et parlons-en.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Nos coordonnées</h3>
+      <div class="contact-detail">
+        <div class="icon">📍</div>
+        <div><strong>Adresse</strong><span>Gagnoa, derrière Sococé de Babré<br>Région du Gôh, Côte d'Ivoire</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">📞</div>
+        <div>
+          <strong>Téléphone</strong>
+          <span><a href="tel:+2250779022884">07 79 02 28 84</a><br><a href="tel:+2250504537381">05 04 53 73 81</a></span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">✉️</div>
+        <div><strong>Email</strong><span><a href="mailto:contact.agriconsulting@gmail.com">contact.agriconsulting@gmail.com</a></span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom &amp; Nom</label>
+          <input type="text" placeholder="Ex : Jean Kouassi">
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+225 07 00 00 00 00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="vous@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service concerné</label>
+        <select>
+          <option value="">-- Sélectionnez --</option>
+          <option>Conseil et études agricoles</option>
+          <option>Formation et encadrement</option>
+          <option>Production et vente (palmier / hévéa)</option>
+          <option>Collecte de régimes de palme</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Votre message</label>
+        <textarea placeholder="Décrivez votre projet ou votre demande..."></textarea>
+      </div>
+      <button class="btn-submit">Envoyer le message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">AGRI-CONSULTING SARL</div>
+  <p>© 2025 AGRI-CONSULTING SARL · Gagnoa, Côte d'Ivoire</p>
+  <p>Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
